@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A student web studio in Freetown building websites for shops, schools and small businesses.">
+<title>SaloneTech Hub, websites made in Freetown</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-guard></script>
+</head>
+<body class="home">
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a class="quote" href="estimator.html">Get a quote</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html" class="admin-btn">Admin</a>
+      <button class="plain" id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="top">
+  <div class="top-text">
+    <h1>Websites for businesses in Sierra Leone</h1>
+    <p>We are a small student studio in Freetown. We design and build websites, put them online, and teach people who want to learn how it’s done.</p>
+    <a class="btn white" href="estimator.html">Get a quote</a>
+    <a href="services.html">What we do</a>
+  </div>
+  <div class="top-crest">
+    <img class="crest" src="images/sierra-leone-coat-of-arms.jpg" alt="Coat of arms of Sierra Leone" width="736" height="599">
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="asks">
+    <h2>What people ask us for</h2>
+    <ul>
+      <li><h3>A website</h3><p>Usually a few pages: who you are, what you sell, how to reach you.</p></li>
+      <li><h3>An online shop</h3><p>Product pages, a cart and a simple checkout.</p></li>
+      <li><h3>A logo and colours</h3><p>Something you can use on the site, on paper and on a signboard.</p></li>
+      <li><h3>Lessons</h3><p>Weekly web design classes for beginners.</p></li>
+    </ul>
+    <p><a href="services.html">See all our services</a></p>
+  </section>
+
+  <section class="split" id="recentWork" hidden>
+    <h2>Recent projects</h2>
+    <div><div class="grid" id="recentList"></div><p><a href="projects.html">See all projects</a></p></div>
+  </section>
+</div>
+
+<section class="phones">
+  <div class="wrap">
+    <h2>Made for phones and slow data</h2>
+    <p>Most people here will open your site on a phone, and the connection won’t always be good. So we design for the small screen first, keep the pages light, and test everything before we hand it over.</p>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <h2>Need a website?</h2>
+    <p>Tell us what it’s for. It’s fine if you don’t have all the details yet.</p>
+    <a class="btn white" href="contact.html">Write to us</a>
+    <a href="estimator.html">Or work out a rough price</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

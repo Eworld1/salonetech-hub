@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Write to SaloneTech Hub.">
+<title>Contact | SaloneTech Hub</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-guard></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a class="quote" href="estimator.html">Get a quote</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="admin.html" class="admin-btn">Admin</a>
+      <button class="plain" id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <h1>Contact</h1>
+  <div class="formside">
+    <form id="form" novalidate>
+      <label for="n">Full name</label><input id="n" autocomplete="name"><div class="err" id="en"></div>
+      <label for="e">Email</label><input id="e" type="email" autocomplete="email"><div class="err" id="ee"></div>
+      <label for="p">Phone (optional)</label><input id="p" type="tel" autocomplete="tel" placeholder="+232 76 000000"><div class="err" id="ep"></div>
+      <label for="m">Message</label><textarea id="m" rows="7"></textarea><div class="err" id="em"></div>
+      <button class="btn" type="submit">Send message</button>
+      <div id="done" aria-live="polite"></div>
+    </form>
+    <div class="side">
+      <h2>Where we are</h2>
+      <p>Freetown, Sierra Leone.</p>
+      <p>If you already know you want a website, the <a href="estimator.html">quote page</a> will give you a rough price too.</p>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

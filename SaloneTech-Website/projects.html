@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by SaloneTech Hub.">
+<title>Projects | SaloneTech Hub</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-guard></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="team.html">Team</a>
+      <a class="quote" href="estimator.html">Get a quote</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html" class="admin-btn">Admin</a>
+      <button class="plain" id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <h1>Projects</h1>
+  <div id="pManage"></div>
+  <div class="filters" id="pFilters">
+    <input id="pq" type="search" placeholder="Search projects" aria-label="Search projects">
+    <select id="pCat" aria-label="Category"></select>
+    <select id="pYear" aria-label="Year"></select>
+    <select id="pClient" aria-label="Client"></select>
+    <select id="pStatus" aria-label="Status"></select>
+    <button class="btn back" id="pReset" type="button">Clear</button>
+  </div>
+  <p class="muted" id="pCount" aria-live="polite"></p>
+  <div class="grid" id="projGrid"></div>
+  <p><button class="btn back" id="pMore" type="button">Show more</button></p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

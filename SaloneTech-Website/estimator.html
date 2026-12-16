@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask SaloneTech Hub for a quote.">
+<title>Get a quote | SaloneTech Hub</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-guard></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a class="quote" href="estimator.html" aria-current="page">Get a quote</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html" class="admin-btn">Admin</a>
+      <button class="plain" id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <h1>Get a quote</h1>
+  <p class="intro">Tell us what you need. One of us will reply by email or phone within one working day.</p>
+  <div class="formside">
+    <form id="quoteForm" novalidate>
+      <label for="qn">Full name</label><input id="qn" autocomplete="name"><div class="err" id="eqn"></div>
+      <label for="qe">Email</label><input id="qe" type="email" autocomplete="email"><div class="err" id="eqe"></div>
+      <label for="qp">Phone or WhatsApp (optional)</label><input id="qp" type="tel" autocomplete="tel" placeholder="+232 76 000000"><div class="err" id="eqp"></div>
+      <label for="qm">What would you like us to build?</label><textarea id="qm" rows="7"></textarea><div class="err" id="eqm"></div>
+      <button class="btn" type="submit">Send request</button>
+      <div id="qdone" aria-live="polite"></div>
+    </form>
+    <section class="side" aria-labelledby="roughH">
+      <h2 id="roughH">Rough price</h2>
+      <p>To help you plan. We send these choices along with your request, then give you the real price.</p>
+      <label for="type">Type of website</label>
+      <select id="type"><option value="300">Portfolio</option><option value="500" selected>Business</option><option value="800">Online shop</option></select>
+      <label for="pg">Pages: <span id="pgv">5</span></label><input type="range" id="pg" min="1" max="15" value="5">
+      <label for="host">Websites to host (Le 5,330 each)</label><input type="number" id="host" min="0" step="1" value="0" inputmode="numeric">
+      <label class="chk"><input type="checkbox" id="seo"> Help people find it on Google (basic SEO)</label>
+      <p class="total" id="total" aria-live="polite"></p>
+      <p class="muted" id="breakdown"></p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

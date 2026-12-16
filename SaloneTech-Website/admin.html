@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Site administration.">
+<title>Admin | SaloneTech Hub</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-require="admin"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a class="quote" href="estimator.html">Get a quote</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin.html" class="admin-btn" aria-current="page">Admin</a>
+      <button class="plain" id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page" id="dash">
+  <div class="headrow"><h1>Admin</h1><button class="btn back" id="aOut" type="button">Log out</button></div>
+  <div class="chips tabs">
+    <button class="chip on" data-tab="ov" type="button">Overview</button>
+    <button class="chip" data-tab="pj" type="button">Projects</button>
+    <button class="chip" data-tab="tm" type="button">Team members</button>
+    <button class="chip" data-tab="ib" type="button">Inbox<span class="badge" id="ibBadge" hidden></span></button>
+    <button class="chip" data-tab="ac" type="button">Accounts</button>
+  </div>
+
+  <div id="tab-ov">
+    <div class="stats" id="ovGrid"></div>
+    <div id="detail" tabindex="-1" aria-live="polite"></div>
+    <section id="analytics" tabindex="-1" aria-labelledby="anH">
+      <h2 id="anH">Project breakdown</h2>
+      <div class="an-grid">
+        <div class="panel"><h3>By year</h3><div class="tbl" id="byYear"></div></div>
+        <div class="panel"><h3>By category</h3><div class="tbl" id="byCat"></div></div>
+      </div>
+      <div class="panel"><h3>Latest</h3><div class="tbl" id="recent"></div><button class="btn back" id="recMore" type="button">Show more</button></div>
+    </section>
+  </div>
+
+  <div id="tab-pj" hidden>
+    <div id="jForm"></div>
+    <label for="jSearch">Find a project</label><input id="jSearch" type="search" placeholder="Name, client, category or year">
+    <p class="muted" id="jNote"></p>
+    <div class="grid" id="jList"></div>
+    <p><button class="btn back" id="jMore" type="button" hidden>Show more</button></p>
+    <p><button class="del" id="jClear" type="button">Delete all projects</button></p>
+  </div>
+
+  <div id="tab-tm" hidden>
+    <div id="mForm"></div>
+    <div class="people" id="mList"></div>
+  </div>
+
+  <div id="tab-ib" hidden>
+    <p class="muted" id="ibLive" role="status"></p>
+    <div class="chips" id="ibFilters">
+      <button class="chip on" data-if="all" type="button">All</button>
+      <button class="chip" data-if="unread" type="button">Unread</button>
+      <button class="chip" data-if="contact" type="button">Contact</button>
+      <button class="chip" data-if="quote" type="button">Quotes</button>
+    </div>
+    <div class="ib-bar">
+      <input id="ibSearch" type="search" placeholder="Search messages" aria-label="Search messages">
+      <button class="btn back" id="ibReadAll" type="button">Mark all as read</button>
+      <button class="del" id="ibClear" type="button">Delete all messages</button>
+    </div>
+    <p class="muted" id="ibNote"></p>
+    <div id="ibList"></div>
+    <p class="muted">This list only shows messages sent from this browser. Messages from other devices arrive by email through Formspree.</p>
+  </div>
+
+  <div id="tab-ac" hidden>
+    <div class="panel">
+      <h2>Create an account</h2>
+      <p class="muted">Team accounts can add and edit projects and members. Admins can do everything.</p>
+      <div class="frm">
+        <div><label for="acName">Full name</label><input id="acName" autocomplete="off"></div>
+        <div><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="off"></div>
+        <div><label for="acRole">Role</label><select id="acRole"><option value="user">User</option><option value="team" selected>Team</option><option value="admin">Admin</option></select></div>
+        <div><label for="acPass">Password (6 or more characters)</label><input id="acPass" type="text" autocomplete="off"></div>
+      </div>
+      <div class="err" id="acErr" role="alert"></div>
+      <button class="btn" id="acAdd" type="button">Create account</button>
+    </div>
+    <h2>All accounts</h2>
+    <p class="muted" id="acNote" role="status"></p>
+    <div class="tbl" id="acList"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

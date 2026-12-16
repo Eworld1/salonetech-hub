@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Log in to SaloneTech Hub.">
+<title>Log in | SaloneTech Hub</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="logo"><i class="flag" aria-hidden="true"></i>SaloneTech Hub</span>
+    <button class="plain" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+
+<main>
+<div class="wrap login">
+  <h1 id="lTitle">Log in</h1>
+  <p class="muted" id="lSub">You need an account to see the site.</p>
+  <p class="fail" id="lDenied" role="alert" hidden></p>
+
+  <div id="lIn" hidden>
+    <p>Signed in as <b id="lInName"></b> <span id="lInRole"></span></p>
+    <div class="mbtns"><a class="btn" id="lGo" href="index.html">Continue</a><button class="btn back" id="lOut" type="button">Log out</button></div>
+  </div>
+
+  <div id="lBox">
+    <div class="seg" role="group" aria-label="Account type">
+      <button type="button" data-role="user" aria-pressed="true">User</button>
+      <button type="button" data-role="team" aria-pressed="false">Team</button>
+      <button type="button" data-role="admin" aria-pressed="false">Admin</button>
+    </div>
+    <p class="muted" id="lDesc"></p>
+    <form id="lf" novalidate>
+      <div id="lNameRow" hidden><label for="lName">Full name</label><input id="lName" autocomplete="name"></div>
+      <label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username">
+      <label for="lPass">Password</label>
+      <div class="pw-row"><input id="lPass" type="password" autocomplete="current-password"><button class="plain" id="lShow" type="button" aria-label="Show password">Show</button></div>
+      <div id="lConfRow" hidden><label for="lConf">Confirm password</label><input id="lConf" type="password" autocomplete="new-password"></div>
+      <label class="chk"><input id="lKeep" type="checkbox"> Keep me signed in</label>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn" id="lGoBtn" type="submit">Log in</button>
+    </form>
+    <p id="lSwitchRow" class="more"><span id="lSwitchTxt"></span> <a href="#" id="lSwitch"></a></p>
+  </div>
+
+  <!-- Remove this block before the site goes public -->
+  <details class="demo" id="demoBox">
+    <summary>Test accounts</summary>
+    <p class="muted">For testing and marking. Pick one to fill in the form.</p>
+    <button class="editb" type="button" data-demo="user" data-e="user@salonetech.com" data-p="User@2026">User</button>
+    <button class="editb" type="button" data-demo="team" data-e="team@salonetech.com" data-p="Team@2026">Team</button>
+    <button class="editb" type="button" data-demo="admin" data-e="admin@salonetech.com" data-p="Admin@2026">Admin</button>
+  </details>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SaloneTech Hub, Freetown</p>
+    <p>DCOMP 204 final project, Limkokwing University Sierra Leone, 2026</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+(function () {
+  var q = function (s) { return document.querySelector(s); }, qa = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var P = new URLSearchParams(location.search), next = SLAuth.safeNext(P.get('next')) || 'index.html';
+  var role = 'user', signup = false;
+  var DESC = {
+    user: 'For visitors and clients.',
+    team: 'For studio members. An Admin creates these accounts.',
+    admin: 'For whoever runs the site.'
+  };
+  var NAME = SLAuth.labels;
+
+  function draw() {
+    qa('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.role === role); });
+    q('#lDesc').textContent = DESC[role];
+    var canSign = role === 'user';
+    if (!canSign) signup = false;
+    q('#lNameRow').hidden = !signup; q('#lConfRow').hidden = !signup;
+    q('#lTitle').textContent = signup ? 'Create your account' : (q('#lIn').hidden ? 'Log in' : 'You are signed in');
+    q('#lGoBtn').textContent = signup ? 'Create account' : 'Log in';
+    q('#lPass').autocomplete = signup ? 'new-password' : 'current-password';
+    q('#lSwitchRow').hidden = !canSign;
+    q('#lSwitchTxt').textContent = signup ? 'Already have an account?' : 'New here?';
+    q('#lSwitch').textContent = signup ? 'Log in' : 'Create an account';
+    q('#lErr').textContent = '';
+  }
+  function showState() {
+    var u = SLAuth.user(), d = P.get('denied');
+    q('#lIn').hidden = !u; q('#lBox').hidden = !!u; q('#demoBox').hidden = !!u;
+    if (u) {
+      q('#lInName').textContent = u.name; q('#lInRole').textContent = '(' + NAME[u.role] + ')'; q('#lInRole').className = 'muted';
+      q('#lGo').href = next; q('#lTitle').textContent = 'You are signed in'; q('#lSub').textContent = '';
+      if (d) { q('#lDenied').hidden = false; q('#lDenied').textContent = 'That page is only for ' + d.split(',').map(function (r) { return NAME[r] || r; }).join(' / ') + ' accounts. Log out to switch accounts.'; }
+    } else {
+      q('#lSub').textContent = 'You need an account to see the site.';
+      q('#lDenied').hidden = true; draw();
+    }
+  }
+
+  qa('.seg button').forEach(function (b) { b.onclick = function () { role = b.dataset.role; draw(); }; });
+  q('#lSwitch').onclick = function (e) { e.preventDefault(); signup = !signup; draw(); };
+  q('#lShow').onclick = function () {
+    var s = q('#lPass').type === 'password';
+    q('#lPass').type = s ? 'text' : 'password'; q('#lConf').type = s ? 'text' : 'password';
+    this.textContent = s ? 'Hide' : 'Show'; this.setAttribute('aria-label', s ? 'Hide password' : 'Show password');
+  };
+  q('#lOut').onclick = function () { SLAuth.logout(); };
+  qa('[data-demo]').forEach(function (b) {
+    b.onclick = function () { role = b.dataset.demo; signup = false; draw(); q('#lEmail').value = b.dataset.e; q('#lPass').value = b.dataset.p; q('#lGoBtn').focus(); };
+  });
+
+  q('#lf').onsubmit = function (e) {
+    e.preventDefault();
+    var email = q('#lEmail').value, pw = q('#lPass').value, keep = q('#lKeep').checked, r;
+    if (!email.trim() || !pw) { q('#lErr').textContent = 'Enter your email and password.'; return; }
+    if (signup) {
+      if (pw !== q('#lConf').value) { q('#lErr').textContent = 'The two passwords do not match.'; return; }
+      r = SLAuth.register(q('#lName').value, email, pw, keep);
+    } else r = SLAuth.login(email, pw, role, keep);
+    if (!r.ok) { q('#lErr').textContent = r.msg; return; }
+    location.replace(next);
+  };
+
+  showState();
+})();
+</script>
+</body>
+</html>
